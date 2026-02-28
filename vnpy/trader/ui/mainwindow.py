@@ -187,13 +187,13 @@ class MainWindow(QtWidgets.QMainWindow):
             self.send_test_email
         )
 
-        self.add_action(
-            help_menu,
-            _("社区论坛"),
-            get_icon_path(__file__, "forum.ico"),
-            self.open_forum,
-            True
-        )
+        # self.add_action(
+        #     help_menu,
+        #     _("社区论坛"),
+        #     get_icon_path(__file__, "forum.ico"),
+        #     self.open_forum,
+        #     True
+        # )
 
         self.add_action(
             help_menu,
@@ -340,7 +340,7 @@ class MainWindow(QtWidgets.QMainWindow):
         """
         Sending a test email.
         """
-        self.main_engine.send_email("VeighNa Trader", "testing", None)
+        self.main_engine.send_email("小马哥哥量化交易系统", "邮件测试，一切正常！！！", None)
 
     def open_forum(self) -> None:
         """
