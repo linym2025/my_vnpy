@@ -1185,22 +1185,14 @@ class AboutDialog(QtWidgets.QDialog):
 
     def init_ui(self) -> None:
         """"""
-        self.setWindowTitle(_("关于VeighNa Trader"))
+        self.setWindowTitle(_("关于小马哥哥量化交易系统"))
 
         from ... import __version__ as vnpy_version
 
         text: str = f"""
-            By Traders, For Traders.
+            小马哥哥量化交易系统 V0.9
 
-            Created by VeighNa Technology
-
-
-            License：MIT
-            Website：www.vnpy.com
-            Github：www.github.com/vnpy/vnpy
-
-
-            VeighNa - {vnpy_version}
+            
             Python - {platform.python_version()}
             PySide6 - {metadata.version("pyside6")}
             NumPy - {metadata.version("numpy")}

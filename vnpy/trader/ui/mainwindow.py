@@ -8,6 +8,7 @@ from functools import partial
 from importlib import import_module
 from typing import TypeVar
 from collections.abc import Callable
+from pathlib import Path
 
 import vnpy
 from vnpy.event import EventEngine
@@ -48,7 +49,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.main_engine: MainEngine = main_engine
         self.event_engine: EventEngine = event_engine
 
-        self.window_title: str = _("VeighNa Trader 社区版 - {}   [{}]").format(vnpy.__version__, TRADER_DIR)
+        self.window_title: str = _("小马哥哥量化交易系统V0.9")
 
         self.widgets: dict[str, QtWidgets.QWidget] = {}
         self.monitors: dict[str, BaseMonitor] = {}
@@ -58,10 +59,30 @@ class MainWindow(QtWidgets.QMainWindow):
     def init_ui(self) -> None:
         """"""
         self.setWindowTitle(self.window_title)
+        
+        # 设置主窗口图标
+        self.set_main_window_icon()
+        
         self.init_dock()
         self.init_toolbar()
         self.init_menu()
         self.load_window_setting("custom")
+
+    def set_main_window_icon(self) -> None:
+        """设置主窗口图标为小马哥哥自定义图标"""
+        try:
+            # 尝试使用自定义的xmgg.ico图标
+            icon_path = get_icon_path(__file__, "xmgg.ico")
+            if Path(icon_path).exists():
+                icon = QtGui.QIcon(icon_path)
+                self.setWindowIcon(icon)
+                print("✅ 主窗口图标已设置为: xmgg.ico")
+            else:
+                # 如果自定义图标不存在，使用系统默认图标
+                print("⚠ 未找到自定义图标 xmgg.ico，使用系统默认图标")
+        except Exception as e:
+            print(f"❌ 设置窗口图标失败: {e}")
+            # 发生异常时也使用系统默认图标
 
     def init_dock(self) -> None:
         """"""
