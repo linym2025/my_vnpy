@@ -8,8 +8,6 @@ from multiprocessing.context import BaseContext
 import polars as pl
 import pandas as pd
 from tqdm import tqdm
-from alphalens.utils import get_clean_factor_and_forward_returns    # type: ignore
-from alphalens.tears import create_full_tear_sheet                  # type: ignore
 
 from ..logger import logger
 from .utility import (
@@ -196,6 +194,9 @@ class AlphaDataset:
         """
         Perform performance analysis for a feature
         """
+        from alphalens.utils import get_clean_factor_and_forward_returns    # type: ignore
+        from alphalens.tears import create_full_tear_sheet                  # type: ignore
+
         starts: list[datetime] = []
         ends: list[datetime] = []
 
@@ -243,6 +244,9 @@ class AlphaDataset:
         """
         Perform performance analysis for prediction signals
         """
+        from alphalens.utils import get_clean_factor_and_forward_returns    # type: ignore
+        from alphalens.tears import create_full_tear_sheet                  # type: ignore
+
         # Get signal start and end times
         start: datetime = cast(datetime, signal["datetime"].min())
         end: datetime = cast(datetime, signal["datetime"].max())

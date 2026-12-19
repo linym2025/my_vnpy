@@ -3,6 +3,7 @@ from .dataset import AlphaDataset, Segment, to_datetime
 from .model import AlphaModel
 from .strategy import AlphaStrategy, BacktestingEngine
 from .lab import AlphaLab
+from .app import AlphaApp
 
 
 __all__ = [
@@ -13,5 +14,6 @@ __all__ = [
     "AlphaModel",
     "AlphaStrategy",
     "BacktestingEngine",
-    "AlphaLab"
+    "AlphaLab",
+    "AlphaApp"
 ]

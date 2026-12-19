@@ -1187,12 +1187,10 @@ class AboutDialog(QtWidgets.QDialog):
         """"""
         self.setWindowTitle(_("关于小马哥哥量化交易系统"))
 
-        from ... import __version__ as vnpy_version
 
         text: str = f"""
             小马哥哥量化交易系统 V0.9
 
-            
             Python - {platform.python_version()}
             PySide6 - {metadata.version("pyside6")}
             NumPy - {metadata.version("numpy")}

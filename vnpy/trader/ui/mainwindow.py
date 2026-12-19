@@ -10,7 +10,6 @@ from typing import TypeVar
 from collections.abc import Callable
 from pathlib import Path
 
-import vnpy
 from vnpy.event import EventEngine
 
 from .qt import QtCore, QtGui, QtWidgets
@@ -30,7 +29,7 @@ from .widget import (
     GlobalDialog
 )
 from ..engine import MainEngine, BaseApp
-from ..utility import get_icon_path, TRADER_DIR
+from ..utility import get_icon_path
 from ..locale import _
 
 
@@ -59,10 +58,10 @@ class MainWindow(QtWidgets.QMainWindow):
     def init_ui(self) -> None:
         """"""
         self.setWindowTitle(self.window_title)
-        
+
         # 设置主窗口图标
         self.set_main_window_icon()
-        
+
         self.init_dock()
         self.init_toolbar()
         self.init_menu()

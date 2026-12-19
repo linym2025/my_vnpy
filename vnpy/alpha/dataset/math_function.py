@@ -7,6 +7,11 @@ import polars as pl
 from .utility import DataProxy
 
 
+def cast_to_int(feature: DataProxy) -> DataProxy:
+    """Convert comparison results to signed 0/1 values, preserving nulls."""
+    return feature.result(feature.df["data"].cast(pl.Int64))
+
+
 def less(feature1: DataProxy, feature2: DataProxy | float) -> DataProxy:
     """Return the minimum value between two features"""
     if isinstance(feature2, DataProxy):

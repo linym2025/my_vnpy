@@ -6,6 +6,18 @@ from datetime import datetime, timedelta
 from vnpy.alpha.dataset.utility import calculate_by_expression
 
 
+def test_cast_to_int_preserves_index_and_missing_values() -> None:
+    df = pl.DataFrame({
+        "datetime": [datetime(2026, 1, 5)] * 3,
+        "vt_symbol": ["A", "B", "C"],
+        "close": [1.0, 2.0, None],
+    })
+    result = calculate_by_expression(df, "cast_to_int(close < 2) * -1")
+    assert result.select("datetime", "vt_symbol").equals(df.select("datetime", "vt_symbol"))
+    assert result["data"].dtype == pl.Int64
+    assert result["data"].to_list() == [-1, 0, None]
+
+
 def create_test_df(n_symbols: int = 50, n_days: int = 300) -> pl.DataFrame:
     """
     Create test DataFrame with extreme values.
